@@ -1,0 +1,1 @@
+import{n as e}from"./index-COAasy6_.js";var t=e;export{t as component};
