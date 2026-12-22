@@ -38,11 +38,11 @@ With the optional global `vp` CLI, use `vp install`, `vp dev`, `vp run check`, a
 
 ## Dependency Updates
 
-The [Renovate configuration](.github/renovate.json5) manages npm packages, the pnpm version, the Vite+ catalog, and GitHub Actions. Updates are proposed weekly with a three-day release cooldown. Related React, TanStack Router/Start, and Vite+ packages update together, and pnpm updates on its own. Node types stay on the Node 24 line used in CI.
+The [Renovate configuration](.github/renovate.json5) groups minor and patch updates of npm packages on 1.0 or later (including pnpm) with eligible GitHub Actions updates in one weekly PR. Renovate can merge only one PR per run, so CI tests the batch together. The two Vite+ packages stay in their own PR because their version numbers can advance differently. Lockfile maintenance also runs separately. Node types stay on the Node 24 line used in CI.
 
-Renovate merges minor and patch updates of 1.0+ packages, GitHub Actions updates, and lock file maintenance itself, once CI passes on a branch that is up to date with `main`. Major updates, 0.x packages, and TanStack Redact wait for a manual merge. Every merge to `main` deploys, so the CI check and build are the only review that an automatic update gets.
+Renovate keeps automatic updates current with `main` and merges them once CI passes. Every merge to `main` deploys. Major updates, 0.x npm packages, and TanStack Redact wait for manual review and rebase only on conflicts.
 
-Renovate rebases each open pull request whenever `main` moves, so a passing check describes what merging would produce. pnpm enforces the same three-day cooldown when Renovate resolves the lockfile. An update forced from the Dependency Dashboard before its cooldown ends therefore arrives with a stale lockfile and fails to install until the release is three days old.
+Renovate and pnpm both enforce a three-day release cooldown. An update forced from the Dependency Dashboard before its cooldown ends therefore arrives with a stale lockfile and fails to install until the release is three days old.
 
 CI checks and builds every pull request. It does not audit, because advisories change without a commit, and a new one would fail every open pull request. The Audit workflow runs `pnpm audit --audit-level=high` every Monday at 13:00 UTC, after Renovate's update window, and can be run manually. It sets aside advisories that have no fixed release, for that run only, and fails once a fix is published. Run `pnpm audit --audit-level=high` locally to list every advisory, including those without a fix.
 
