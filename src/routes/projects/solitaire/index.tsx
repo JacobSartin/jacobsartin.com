@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { projectHead } from "@/utils/head";
 import ProjectTemplate from "@/components/ProjectTemplate";
+import { cards } from "@/projects/cards";
+
+const project = cards["/projects/solitaire"];
 
 export const Route = createFileRoute("/projects/solitaire/")({
-  head: () => projectHead("/projects/solitaire"),
+  head: () => projectHead(project),
   component: Solitaire,
 });
 
 function Solitaire() {
   return (
-    <ProjectTemplate
-      title="Solitaire"
-      subtitle="A point-and-click card game built with React and TypeScript."
-    >
+    <ProjectTemplate {...project}>
       <p>
         Click a card to move it. The game tracks your score as you play through
         the deck.

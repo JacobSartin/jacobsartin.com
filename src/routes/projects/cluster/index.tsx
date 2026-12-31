@@ -1,15 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { projectHead } from "@/utils/head";
 import ProjectTemplate from "@/components/ProjectTemplate";
+import { cards } from "@/projects/cards";
+
+const project = cards["/projects/cluster"];
 
 export const Route = createFileRoute("/projects/cluster/")({
-  head: () => projectHead("/projects/cluster"),
+  head: () => projectHead(project),
   component: ClusterPage,
 });
 
 function ClusterPage() {
   return (
-    <ProjectTemplate title="Cluster" subtitle="Distributed tooling">
+    <ProjectTemplate {...project}>
       <p>
         Self hosted kubernetes cluster using talos linux. It is managed through
         fluxcd and gitops. I use it to run various services including a vpn,

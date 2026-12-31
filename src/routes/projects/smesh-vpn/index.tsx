@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { projectHead } from "@/utils/head";
 import ProjectTemplate from "@/components/ProjectTemplate";
+import { cards } from "@/projects/cards";
+
+const project = cards["/projects/smesh-vpn"];
 
 export const Route = createFileRoute("/projects/smesh-vpn/")({
-  head: () => projectHead("/projects/smesh-vpn"),
+  head: () => projectHead(project),
   component: SmeshVpnPage,
 });
 
 function SmeshVpnPage() {
   return (
     <ProjectTemplate
-      title="Smesh VPN"
-      subtitle="A Go prototype for direct connections between Linux peers."
+      {...project}
       sourceUrl="https://github.com/JacobSartin/SMESH-VPN"
     >
       <p>

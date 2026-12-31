@@ -1,11 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import Icon from "@/components/Icon";
-import {
-  catIcon,
-  footballIcon,
-  gamepadIcon,
-  personHikingIcon,
-} from "@/components/icons";
+import { catIcon, footballIcon, gamepadIcon, personHikingIcon } from "./icons";
 import "./about.css";
 
 export default function AboutPage() {

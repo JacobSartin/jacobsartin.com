@@ -1,4 +1,4 @@
-import { cards } from "@/projects/cards";
+import type { Project } from "@/projects/cards";
 
 export const SITE_NAME = "Jacob Sartin";
 export const DEFAULT_DESCRIPTION =
@@ -25,7 +25,6 @@ export function pageHead(
   };
 }
 
-export function projectHead(path: string) {
-  const card = cards.find((project) => project.link === path);
-  return pageHead(card?.title ?? null, card?.subtitle);
+export function projectHead({ title, subtitle }: Project) {
+  return pageHead(title, subtitle);
 }

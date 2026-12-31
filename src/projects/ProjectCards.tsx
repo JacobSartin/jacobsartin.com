@@ -1,6 +1,9 @@
 import Card from "@/components/Card";
 import { useEffect, useRef } from "react";
-import { cards } from "./cards";
+import { cards, type ProjectPath } from "./cards";
+import { projectIcons } from "./icons";
+
+const projectPaths = Object.keys(cards) as ProjectPath[];
 
 export default function ProjectCards() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -60,8 +63,13 @@ export default function ProjectCards() {
 
   return (
     <div id="cards" ref={containerRef}>
-      {cards.map((card) => (
-        <Card key={card.title} {...card} />
+      {projectPaths.map((path) => (
+        <Card
+          key={path}
+          link={path}
+          icon={projectIcons[path]}
+          {...cards[path]}
+        />
       ))}
     </div>
   );

@@ -7,7 +7,7 @@ import {
   databaseIcon,
   laptopCodeIcon,
   toolsIcon,
-} from "@/components/icons";
+} from "./icons";
 import "./skills.css";
 
 export default function SkillsPage() {

@@ -1,23 +1,15 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import Icon from "./Icon";
-import {
-  arrowLeftIcon,
-  externalLinkIcon,
-  githubIcon,
-  type IconDefinition,
-} from "./icons";
+import { githubIcon } from "./icons";
+import type { Project } from "@/projects/cards";
+import { arrowLeftIcon, externalLinkIcon } from "@/projects/templateIcons";
 import "@/projects/template.css";
 
-interface Props {
-  title: string;
-  subtitle?: string;
-  children?: React.ReactNode;
+interface Props extends Project {
+  children: React.ReactNode;
   liveUrl?: string;
-  liveLabel?: string;
   sourceUrl?: string;
-  sourceLabel?: string;
-  sourceIcon?: IconDefinition;
 }
 
 export default function ProjectTemplate({
@@ -25,10 +17,7 @@ export default function ProjectTemplate({
   subtitle,
   children,
   liveUrl,
-  liveLabel = "Open live site",
   sourceUrl,
-  sourceLabel = "View on GitHub",
-  sourceIcon = githubIcon,
 }: Props) {
   return (
     <section className="container container-sm">
@@ -43,7 +32,7 @@ export default function ProjectTemplate({
         </Link>
         <h1>{title}</h1>
         <div className="divider" aria-hidden="true" />
-        {subtitle && <p className="subheader">{subtitle}</p>}
+        <p className="subheader">{subtitle}</p>
         {(liveUrl || sourceUrl) && (
           <div className="project-template-actions">
             {liveUrl && (
@@ -54,7 +43,7 @@ export default function ProjectTemplate({
                 rel="noopener noreferrer"
               >
                 <Icon icon={externalLinkIcon} />
-                {liveLabel}
+                Open live site
               </a>
             )}
             {sourceUrl && (
@@ -64,8 +53,8 @@ export default function ProjectTemplate({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Icon icon={sourceIcon} />
-                {sourceLabel}
+                <Icon icon={githubIcon} />
+                View on GitHub
               </a>
             )}
           </div>

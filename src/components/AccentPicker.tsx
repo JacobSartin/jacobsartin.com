@@ -13,7 +13,6 @@ import {
   parse,
   useMode,
 } from "culori/fn";
-import { useForm, useSelector } from "@tanstack/react-form";
 import { HexColorPicker } from "react-colorful";
 import Icon from "./Icon";
 import { slidersIcon } from "./icons";
@@ -75,10 +74,9 @@ type DraftChannels = {
   h: string;
 };
 
-type ChannelErrors = {
-  l: boolean;
-  c: boolean;
-  h: boolean;
+type Draft = {
+  values: DraftChannels;
+  accent: string | null;
 };
 
 // Only hex/RGB and persisted/numeric OKLCH colors enter this control.
@@ -140,12 +138,6 @@ function resolveAccent(stored: string | null): string {
   return normalized ?? DEFAULT_ACCENT;
 }
 
-function parseChannel(value: string): number | null {
-  if (value.trim() === "") return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
 // Converts to valid Oklch channels for display in the inputs
 function toDraftChannels(accent: string): DraftChannels {
   const parsed = toValidOklch(accent) ?? toValidOklch(DEFAULT_ACCENT);
@@ -160,35 +152,8 @@ function toDraftChannels(accent: string): DraftChannels {
   };
 }
 
-function validateChannels(channels: DraftChannels): {
-  errors: ChannelErrors;
-  accent: string | null;
-} {
-  const l = parseChannel(channels.l);
-  const c = parseChannel(channels.c);
-  const h = parseChannel(channels.h);
-
-  const errors: ChannelErrors = {
-    l: l === null || l < LIGHTNESS_MIN || l > LIGHTNESS_MAX,
-    c: c === null || c < CHROMA_MIN,
-    h: h === null || h < HUE_MIN || h > HUE_MAX,
-  };
-
-  if (
-    errors.l ||
-    errors.c ||
-    errors.h ||
-    l === null ||
-    c === null ||
-    h === null
-  ) {
-    return { errors, accent: null };
-  }
-
-  return {
-    errors,
-    accent: formatOklch({ mode: "oklch", l, c, h }),
-  };
+function draftFromAccent(accent: string): Draft {
+  return { values: toDraftChannels(accent), accent };
 }
 
 interface Props {
@@ -210,30 +175,7 @@ export default function AccentPicker({
   const appliedRef = useRef(false);
   const panelRef = useRef<HTMLFormElement>(null);
   const [accentPreview] = useState(createAccentPreview);
-  const form = useForm({
-    defaultValues: toDraftChannels(DEFAULT_ACCENT),
-    listeners: {
-      onChange: ({ formApi }) => {
-        const { accent: preview } = validateChannels(formApi.state.values);
-        if (preview) {
-          accentPreview.preview(preview);
-          setLiveMessage("Previewing accent color.");
-        }
-      },
-    },
-    onSubmit: ({ value }) => {
-      const { accent: nextAccent } = validateChannels(value);
-      if (!nextAccent) return;
-      appliedRef.current = true;
-      setAccent(nextAccent);
-      form.reset(toDraftChannels(nextAccent), { keepDefaultValues: true });
-      accentPreview.commit(nextAccent);
-      safeSetStorage(StorageKey.Accent, nextAccent);
-      panelRef.current?.hidePopover();
-      setLiveMessage("Accent color applied.");
-    },
-  });
-  const draft = useSelector(form.store, (state) => state.values);
+  const [draft, setDraft] = useState(() => draftFromAccent(DEFAULT_ACCENT));
   const activeErrorMessages = Object.values(nativeErrors);
 
   const updateNativeError = (input: HTMLInputElement) => {
@@ -260,10 +202,10 @@ export default function AccentPicker({
     }
 
     setAccent(resolvedAccent);
-    form.reset(toDraftChannels(resolvedAccent), { keepDefaultValues: true });
+    setDraft(draftFromAccent(resolvedAccent));
     accentPreview.commit(resolvedAccent);
     setMounted(true);
-  }, [accentPreview, form]);
+  }, [accentPreview]);
 
   useEffect(() => () => accentPreview.dispose(), [accentPreview]);
 
@@ -293,43 +235,60 @@ export default function AccentPicker({
   const handleBeforeToggle = (event: ToggleEvent<HTMLFormElement>) => {
     if (event.newState === "open") {
       accentPreview.begin(accent);
-      form.reset(toDraftChannels(accent), { keepDefaultValues: true });
+      setDraft(draftFromAccent(accent));
       setLiveMessage("");
       setNativeErrors({});
       return;
     }
 
     if (!appliedRef.current) {
-      form.reset(toDraftChannels(accent), { keepDefaultValues: true });
+      setDraft(draftFromAccent(accent));
       accentPreview.commit(accent);
       setLiveMessage("Accent picker closed without applying changes.");
     }
     appliedRef.current = false;
   };
 
-  const { accent: previewAccent } = validateChannels(draft);
-  const pickerColor =
-    toValidOklch(previewAccent ?? accent) ??
-    toValidOklch(accent) ??
-    toValidOklch(DEFAULT_ACCENT);
+  const pickerColor = toValidOklch(draft.accent ?? accent);
   const pickerHex = pickerColor ? formatHex(pickerColor) : "#8a00e5";
+
+  const updateDraft = (values: DraftChannels, valid: boolean) => {
+    // Keep incomplete input editable. Only preview a valid set of channels.
+    const nextAccent = valid
+      ? formatOklch({
+          mode: "oklch",
+          l: Number(values.l),
+          c: Number(values.c),
+          h: Number(values.h),
+        })
+      : null;
+    setDraft({ values, accent: nextAccent });
+    if (nextAccent) {
+      accentPreview.preview(nextAccent);
+      setLiveMessage("Previewing accent color.");
+    }
+  };
 
   const handleHexChange = (hex: string) => {
     const parsed = toValidOklch(hex);
     if (!parsed) return;
     const nextDraft = toDraftChannels(formatOklch(parsed));
-    form.reset(nextDraft, { keepDefaultValues: true });
+    updateDraft(nextDraft, true);
+  };
 
-    const { accent: previewAccent } = validateChannels(nextDraft);
-    if (previewAccent) {
-      accentPreview.preview(previewAccent);
-      setLiveMessage("Previewing accent color.");
-    }
+  const applyAccent = () => {
+    if (!draft.accent) return;
+    appliedRef.current = true;
+    setAccent(draft.accent);
+    accentPreview.commit(draft.accent);
+    safeSetStorage(StorageKey.Accent, draft.accent);
+    panelRef.current?.hidePopover();
+    setLiveMessage("Accent color applied.");
   };
 
   const resetAccent = () => {
     setAccent(DEFAULT_ACCENT);
-    form.reset(toDraftChannels(DEFAULT_ACCENT), { keepDefaultValues: true });
+    setDraft(draftFromAccent(DEFAULT_ACCENT));
     accentPreview.commit(DEFAULT_ACCENT);
     accentPreview.begin(DEFAULT_ACCENT);
     safeRemoveStorage(StorageKey.Accent);
@@ -384,7 +343,7 @@ export default function AccentPicker({
         }}
         onSubmit={(event) => {
           event.preventDefault();
-          void form.handleSubmit();
+          applyAccent();
         }}
         id="accent-picker-panel"
         className="accent-popover"
@@ -399,36 +358,36 @@ export default function AccentPicker({
 
         <div className="accent-channel-grid">
           {channels.map((channel) => (
-            <form.Field key={channel.name} name={channel.name}>
-              {(field) => (
-                <label className="accent-channel" htmlFor={channel.id}>
-                  <span>{channel.label}</span>
-                  <input
-                    id={channel.id}
-                    name={channel.name}
-                    type="number"
-                    required
-                    min={channel.min}
-                    max={channel.max}
-                    step={channel.step}
-                    className="accent-input"
-                    value={field.state.value}
-                    onChange={(event) => {
-                      field.handleChange(event.target.value);
-                      if (nativeErrors[channel.name])
-                        updateNativeError(event.target);
-                    }}
-                    onBlur={(event) => {
-                      field.handleBlur();
-                      updateNativeError(event.target);
-                    }}
-                    aria-invalid={Boolean(nativeErrors[channel.name])}
-                    aria-describedby="accent-channel-errors"
-                    autoComplete="off"
-                  />
-                </label>
-              )}
-            </form.Field>
+            <label
+              key={channel.name}
+              className="accent-channel"
+              htmlFor={channel.id}
+            >
+              <span>{channel.label}</span>
+              <input
+                id={channel.id}
+                name={channel.name}
+                type="number"
+                required
+                min={channel.min}
+                max={channel.max}
+                step={channel.step}
+                className="accent-input"
+                value={draft.values[channel.name]}
+                onChange={(event) => {
+                  const input = event.currentTarget;
+                  updateDraft(
+                    { ...draft.values, [channel.name]: input.value },
+                    input.form?.matches(":valid") ?? false,
+                  );
+                  if (nativeErrors[channel.name]) updateNativeError(input);
+                }}
+                onBlur={(event) => updateNativeError(event.currentTarget)}
+                aria-invalid={Boolean(nativeErrors[channel.name])}
+                aria-describedby="accent-channel-errors"
+                autoComplete="off"
+              />
+            </label>
           ))}
         </div>
         <p

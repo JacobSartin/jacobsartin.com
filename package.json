@@ -13,7 +13,6 @@
     "size": "vp build --manifest && node scripts/postbuild.mjs && node scripts/bundle-sizes.mjs"
   },
   "dependencies": {
-    "@tanstack/react-form": "1.33.6",
     "@tanstack/react-router": "^1.172.1",
     "@tanstack/react-router-devtools": "1.167.7",
     "@tanstack/react-start": "1.170.3",

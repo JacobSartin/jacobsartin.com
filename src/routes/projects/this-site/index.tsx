@@ -2,17 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { projectHead } from "@/utils/head";
 import ProjectTemplate from "@/components/ProjectTemplate";
 import article from "./-deployment.project.md";
+import { cards } from "@/projects/cards";
+
+const project = cards["/projects/this-site"];
 
 export const Route = createFileRoute("/projects/this-site/")({
-  head: () => projectHead("/projects/this-site"),
+  head: () => projectHead(project),
   component: ThisSite,
 });
 
 function ThisSite() {
   return (
     <ProjectTemplate
-      title="This Site"
-      subtitle="A prerendered React portfolio built with TanStack Start and hosted at home."
+      {...project}
       sourceUrl="https://github.com/JacobSartin/jacobsartin.com"
     >
       <div

@@ -1,17 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { projectHead } from "@/utils/head";
 import ProjectTemplate from "@/components/ProjectTemplate";
+import { cards } from "@/projects/cards";
+
+const project = cards["/projects/game-of-life"];
 
 export const Route = createFileRoute("/projects/game-of-life/")({
-  head: () => projectHead("/projects/game-of-life"),
+  head: () => projectHead(project),
   component: GameOfLifePage,
 });
 
 function GameOfLifePage() {
   return (
     <ProjectTemplate
-      title="Game of Life"
-      subtitle="A Java simulation of Conway’s cellular automaton."
+      {...project}
       liveUrl="https://life.jacobsartin.com"
       sourceUrl="https://github.com/JacobSartin/GameOfLife"
     >
