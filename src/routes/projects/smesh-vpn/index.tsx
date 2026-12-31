@@ -11,15 +11,16 @@ function SmeshVpnPage() {
   return (
     <ProjectTemplate
       title="Smesh VPN"
-      subtitle="Mesh VPN experiment"
+      subtitle="A Go prototype for direct connections between Linux peers."
       sourceUrl="https://github.com/JacobSartin/SMESH-VPN"
     >
       <p>
-        Experimentation with peer-to-peer mesh VPNs, focusing on sound
-        cryptography and secure key exchange with seamless node connectivity.
-        The project does not use any protocol to allow me to explore the
-        concept. It is implemented in go and uses the built in crypto libraries
-        for key exchange and encryption.
+        A discovery server helps the machines on the VPN find each other. Once
+        connected, the peers send traffic directly to one another.
+      </p>
+      <p>
+        If a firewall blocks traffic between two peers, they can find each other
+        through the server but can’t exchange data over the VPN.
       </p>
     </ProjectTemplate>
   );

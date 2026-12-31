@@ -7,7 +7,6 @@ import {
   githubIcon,
   type IconDefinition,
 } from "./icons";
-import "@/projects/projects.css";
 import "@/projects/template.css";
 
 interface Props {
@@ -45,36 +44,36 @@ export default function ProjectTemplate({
         <h1>{title}</h1>
         <div className="divider" aria-hidden="true" />
         {subtitle && <p className="subheader">{subtitle}</p>}
+        {(liveUrl || sourceUrl) && (
+          <div className="project-template-actions">
+            {liveUrl && (
+              <a
+                className="cta-button"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon icon={externalLinkIcon} />
+                {liveLabel}
+              </a>
+            )}
+            {sourceUrl && (
+              <a
+                className="cta-button secondary"
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon icon={sourceIcon} />
+                {sourceLabel}
+              </a>
+            )}
+          </div>
+        )}
       </div>
-
-      <div className="content-card project-template-content">
+      <article className="content-card project-template-content">
         {children}
-
-        <div className="project-template-actions">
-          {liveUrl && (
-            <a
-              className="cta-button"
-              href={liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon icon={externalLinkIcon} />
-              {liveLabel}
-            </a>
-          )}
-          {sourceUrl && (
-            <a
-              className="cta-button secondary source-link"
-              href={sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon icon={sourceIcon} />
-              {sourceLabel}
-            </a>
-          )}
-        </div>
-      </div>
+      </article>
     </section>
   );
 }

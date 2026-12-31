@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+declare module "*.project.md" {
+  const html: string;
+  export default html;
+}
+
 interface ImportMetaEnv {
   readonly VITE_COMMIT_SHA?: string;
 }

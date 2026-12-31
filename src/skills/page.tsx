@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import Icon from "@/components/Icon";
 import {
   brainIcon,
@@ -6,85 +7,81 @@ import {
   databaseIcon,
   laptopCodeIcon,
   toolsIcon,
-  type IconDefinition,
 } from "@/components/icons";
 import "./skills.css";
 
-interface SkillCategory {
-  icon: IconDefinition;
-  title: string;
-  skills: string[];
-}
-
-const skillCategories: SkillCategory[] = [
-  {
-    icon: codeIcon,
-    title: "Languages",
-    skills: [
-      "C++",
-      "Go",
-      "JavaScript / TypeScript",
-      "Python",
-      "Java",
-      "And more...",
-    ],
-  },
-  {
-    icon: laptopCodeIcon,
-    title: "Frameworks",
-    skills: ["React", "Node.js", "Express"],
-  },
-  {
-    icon: databaseIcon,
-    title: "Databases",
-    skills: ["PostgreSQL", "MySQL"],
-  },
-  {
-    icon: toolsIcon,
-    title: "Tools & DevOps",
-    skills: ["Git / GitHub", "Docker", "Kubernetes", "CI/CD", "Linux"],
-  },
-  {
-    icon: brainIcon,
-    title: "Concepts",
-    skills: [
-      "REST APIs",
-      "Cryptography",
-      "Networking",
-      "Test-Driven Development",
-      "System Design",
-    ],
-  },
-  {
-    icon: certificateIcon,
-    title: "Certifications",
-    skills: ["Comptia Security+"],
-  },
-];
-
 export default function SkillsPage() {
   return (
-    <section className="container container-md">
+    <section className="container container-sm">
       <div className="header">
         <h1>Technical Skills</h1>
         <div className="divider" aria-hidden="true" />
+        <p className="subheader">
+          I built{" "}
+          <Link className="text-link" to="/projects/this-site">
+            this site
+          </Link>{" "}
+          with React and TypeScript and host it on my{" "}
+          <Link className="text-link" to="/projects/cluster">
+            Kubernetes cluster
+          </Link>
+          . I also use C++ regularly for personal projects. For{" "}
+          <Link className="text-link" to="/projects/smesh-vpn">
+            Smesh VPN
+          </Link>
+          , I used Go to connect Linux machines.
+        </p>
       </div>
 
-      <div className="skills-grid">
-        {skillCategories.map((category) => (
-          <div key={category.title} className="content-card skill-category">
-            <h2>
-              <Icon icon={category.icon} />
-              {category.title}
-            </h2>
-            <ul className="skill-list">
-              {category.skills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <dl className="content-card skill-list">
+        <div>
+          <dt>
+            <Icon icon={codeIcon} />
+            Languages
+          </dt>
+          <dd>Go, C++, TypeScript, Python, Java</dd>
+        </div>
+        <div>
+          <dt>
+            <Icon icon={toolsIcon} />
+            Infrastructure
+          </dt>
+          <dd>
+            Linux, Kubernetes, Flux, Docker, Git, GitHub Actions, CI/CD,
+            OpenTofu/Terraform
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Icon icon={laptopCodeIcon} />
+            Web
+          </dt>
+          <dd>React, Node.js, Express, REST APIs</dd>
+        </div>
+        <div>
+          <dt>
+            <Icon icon={databaseIcon} />
+            Databases
+          </dt>
+          <dd>PostgreSQL, MySQL</dd>
+        </div>
+        <div>
+          <dt>
+            <Icon icon={brainIcon} />
+            Concepts
+          </dt>
+          <dd>
+            Networking, Cryptography, System Design, Test-Driven Development
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <Icon icon={certificateIcon} />
+            Certification
+          </dt>
+          <dd>CompTIA Security+</dd>
+        </div>
+      </dl>
     </section>
   );
 }

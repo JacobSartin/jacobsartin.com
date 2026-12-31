@@ -3,10 +3,6 @@ import ProjectsPage from "@/projects/page";
 import { pageHead } from "@/utils/head";
 
 export const Route = createFileRoute("/projects/")({
-  head: () =>
-    pageHead(
-      "Projects",
-      "A portfolio of projects showcasing various technologies and creative solutions.",
-    ),
+  head: () => pageHead("Projects", "Explore Jacob Sartin’s personal projects."),
   component: ProjectsPage,
 });

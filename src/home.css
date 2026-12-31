@@ -81,6 +81,10 @@
   animation: fadeSlideUp 0.5s 0.3s ease both;
 }
 
+.hero-description:has(+ .hero-description) {
+  margin-bottom: var(--space-md);
+}
+
 .cta-buttons {
   display: flex;
   gap: var(--space-lg);

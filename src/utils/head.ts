@@ -2,7 +2,7 @@ import { cards } from "@/projects/cards";
 
 export const SITE_NAME = "Jacob Sartin";
 export const DEFAULT_DESCRIPTION =
-  "Software developer passionate about creating elegant solutions to complex problems.";
+  "Jacob Sartin builds web apps and backend services. He hosts this portfolio on his home Kubernetes cluster.";
 
 /** Route-owned metadata, including social sharing tags. */
 export function pageHead(

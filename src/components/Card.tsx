@@ -27,20 +27,21 @@ export default function Card({
   link,
   handleClick,
 }: CardData) {
+  const featured = link === "/projects/cluster";
+  const className = featured ? "card featured-project" : "card";
   const content = (
     <div className="card-content">
       <div className="card-image">
         <Icon icon={icon} />
       </div>
       <div className="card-info">
-        <Icon icon={icon} />
-        <h2>
-          <span>{title}</span>
-        </h2>
-        <p>
-          <span>{subtitle}</span>
-        </p>
+        {featured && <span className="card-kicker">Featured project</span>}
+        <h2>{title}</h2>
+        <p>{subtitle}</p>
       </div>
+      <span className="card-arrow" aria-hidden="true">
+        →
+      </span>
     </div>
   );
 
@@ -51,7 +52,7 @@ export default function Card({
         <a
           key={title}
           href={link}
-          className="card"
+          className={className}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -61,7 +62,7 @@ export default function Card({
     }
 
     return (
-      <Link key={title} to={link} className="card">
+      <Link key={title} to={link} className={className}>
         {content}
       </Link>
     );
@@ -69,7 +70,12 @@ export default function Card({
 
   // Otherwise render a button with any action attached
   return (
-    <button key={title} type="button" className="card" onClick={handleClick}>
+    <button
+      key={title}
+      type="button"
+      className={className}
+      onClick={handleClick}
+    >
       {content}
     </button>
   );

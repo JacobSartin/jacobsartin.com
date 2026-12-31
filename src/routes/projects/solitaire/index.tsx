@@ -9,10 +9,13 @@ export const Route = createFileRoute("/projects/solitaire/")({
 
 function Solitaire() {
   return (
-    <ProjectTemplate title="Solitaire" subtitle="A simple solitaire web app">
+    <ProjectTemplate
+      title="Solitaire"
+      subtitle="A point-and-click card game built with React and TypeScript."
+    >
       <p>
-        A simple solitaire web app built with React and TypeScript. It features
-        a rudimentary scoring system and simple click controls.
+        Click a card to move it. The game tracks your score as you play through
+        the deck.
       </p>
     </ProjectTemplate>
   );

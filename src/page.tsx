@@ -16,11 +16,17 @@ export default function HomePage() {
           <span className="cursor" aria-hidden="true" />
         </h2>
         <p className="hero-description">
-          I&apos;m a software developer with a B.S. in computer science from
-          Bradley University (2026). I&apos;ve built web apps, backend services
-          and infrastructure tooling in TypeScript, Go, C++ and Python, and I
-          run my own Kubernetes homelab. I&apos;m looking for my first full-time
-          role in software or infrastructure engineering.
+          I build web apps, backend services and the tools that keep them
+          running. This site runs on a{" "}
+          <Link className="text-link" to="/projects/cluster">
+            Kubernetes cluster
+          </Link>{" "}
+          I manage at home.
+        </p>
+        <p className="hero-description">
+          I graduated from Bradley University in 2026 with a B.S. in computer
+          science. I’m looking for my first full-time role in software or
+          infrastructure engineering.
         </p>
         <div className="cta-buttons">
           <Link to="/projects" className="cta-button">

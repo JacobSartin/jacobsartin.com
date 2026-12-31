@@ -6,6 +6,10 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import path from "node:path";
 import fs from "node:fs";
 import type { Plugin } from "vite-plus";
+import { createHighlighter } from "@tanstack/highlight/core";
+import { yaml } from "@tanstack/highlight/languages/yaml";
+import { createTanStackMarkdownHighlighter } from "@tanstack/highlight/markdown";
+import { renderHtml } from "@tanstack/markdown/html";
 
 const rawBasePath = process.env.VITE_BASE_PATH ?? "/";
 const normalizedBasePath = rawBasePath === "" ? "/" : rawBasePath;
@@ -49,6 +53,7 @@ export default defineConfig({
     }),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
+    projectMarkdown(),
     staticPreview(),
   ]),
   resolve: {
@@ -57,6 +62,22 @@ export default defineConfig({
     },
   },
 });
+
+/** Compile local project prose into a string shared by prerendering and navigation. */
+function projectMarkdown(): Plugin {
+  const highlighter = createTanStackMarkdownHighlighter(
+    createHighlighter({ languages: [yaml] }),
+  );
+  return {
+    name: "project-markdown",
+    enforce: "pre",
+    transform(source, id) {
+      if (!id.endsWith(".project.md")) return;
+      const html = renderHtml(source, { highlighter });
+      return { code: `export default ${JSON.stringify(html)};`, map: null };
+    },
+  };
+}
 
 /** Match static-host directory indexes and the generated 404 shell in preview. */
 function staticPreview(): Plugin {

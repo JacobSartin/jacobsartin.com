@@ -1,45 +1,32 @@
-/* About page styles */
-.about-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+.interests {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border);
 }
 
-.interests-grid {
+.interests ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-sm);
   padding: 0;
+  margin: var(--space-md) 0 0;
   list-style: none;
-  margin: 0;
 }
 
-.interests-grid li {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.interests li {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  background-color: var(--overlay-light);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-sm);
   color: var(--text-primary);
-  font-size: var(--text-sm);
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
+  font-size: 0.95em;
 }
 
-.interests-grid li:hover {
-  background-color: var(--overlay-medium);
-  border-color: var(--border-hover);
+.interests .icon {
+  color: var(--accent-text);
 }
 
-.interests-grid li .icon {
-  color: var(--accent-bright);
-  font-size: 1em;
-  width: var(--space-md);
-  text-align: center;
-  flex-shrink: 0;
+@media (max-width: 36rem) {
+  .interests ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

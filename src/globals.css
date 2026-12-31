@@ -564,12 +564,17 @@ li::marker {
   min-width: 0;
   overflow-wrap: anywhere;
   padding: clamp(16px, 3vw, 24px) var(--card-padding);
-  color: var(--text-secondary);
-  transition: border-color var(--transition-base);
+  color: color-mix(in srgb, var(--text-primary) 76%, var(--surface));
 }
 
-.content-card:hover {
-  border-color: var(--border-accent);
+.text-link {
+  color: var(--accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
 }
 
 .content-card h2 {
