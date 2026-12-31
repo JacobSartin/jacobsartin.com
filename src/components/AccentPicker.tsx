@@ -272,6 +272,7 @@ export default function AccentPicker({
   const handleHexChange = (hex: string) => {
     const parsed = toValidOklch(hex);
     if (!parsed) return;
+    setNativeErrors({});
     const nextDraft = toDraftChannels(formatOklch(parsed));
     updateDraft(nextDraft, true);
   };

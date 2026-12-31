@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import Icon from "@/components/Icon";
-import { folderOpenIcon, userIcon } from "@/components/icons";
+import { folderOpenIcon, linkedinIcon } from "@/components/icons";
+import { linkedInUrl } from "@/utils/links";
 import "./home.css";
 
 export default function HomePage() {
@@ -33,10 +34,15 @@ export default function HomePage() {
             <Icon icon={folderOpenIcon} />
             View Projects
           </Link>
-          <Link to="/about" className="cta-button secondary">
-            <Icon icon={userIcon} />
-            About Me
-          </Link>
+          <a
+            href={linkedInUrl}
+            className="cta-button secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon icon={linkedinIcon} />
+            Connect on LinkedIn
+          </a>
         </div>
       </div>
     </section>

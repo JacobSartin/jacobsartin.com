@@ -1,6 +1,7 @@
 import {
   createRootRoute,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   useLocation,
@@ -65,9 +66,18 @@ function RootLayout() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
+      {/* A router-managed hash keeps the history key for focus and scroll. */}
+      <Link
+        to="."
+        search
+        hash="main-content"
+        activeOptions={{ includeHash: true }}
+        preload={false}
+        className="skip-link"
+        onClick={() => document.getElementById("main-content")?.focus()}
+      >
         Skip to content
-      </a>
+      </Link>
       <Nav />
       <main key={pathname} id="main-content" tabIndex={-1}>
         <Outlet />

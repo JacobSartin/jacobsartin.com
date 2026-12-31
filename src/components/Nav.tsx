@@ -5,6 +5,7 @@ import ThemeToggle from "./ThemeToggle";
 import Icon from "./Icon";
 import { githubIcon, linkedinIcon } from "./icons";
 import AccentControl from "./AccentControl";
+import { linkedInUrl } from "@/utils/links";
 
 interface NavLink {
   to: "/" | "/projects" | "/skills" | "/about";
@@ -66,7 +67,7 @@ export default function Nav() {
         <div className="social-links">
           <a
             className="link"
-            href="https://www.linkedin.com/in/jacob-sartin"
+            href={linkedInUrl}
             aria-label="LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
