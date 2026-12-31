@@ -1,0 +1,1 @@
+import{_ as e,h as t,n}from"./index-CpN_WC_y.js";import{t as r}from"./ProjectTemplate-BhhR2m6z.js";function i(){let i=t(1),a;return i[0]===Symbol.for(`react.memo_cache_sentinel`)?(a=e(r,{...n,children:e(`p`,{children:`Click a card to move it. The game tracks your score as you play through the deck.`})}),i[0]=a):a=i[0],a}export{i as component};
